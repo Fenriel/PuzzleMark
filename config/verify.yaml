@@ -1,0 +1,32 @@
+model_arch: DeepSeekCoder
+watermarker: PuzzleMark  # PuzzleMark / CodeMark / CoProtector
+data_path: /root/PuzzleMark/dataset/CodeSearchNet/python/watermarks/P1/train_test.jsonl
+num_tests: 500
+
+
+CodeT5:
+  cache_path: /root/PuzzleMark/local_model/codet5-base
+  checkpoint_path: /root/PuzzleMark/models/Code_Completion/CodeSearchNet/python/CodeT5/clean/checkpoint-best-bleu
+  max_input_length: 256
+  max_new_tokens: 23
+
+
+StarCoder:
+  cache_path: /root/PuzzleMark/local_model/bigcode/starcoderbase-1b
+  checkpoint_path: /root/PuzzleMark/models/Code_Completion/CodeSearchNet/python/StarCoder-1b/clean/checkpoint-best-bleu
+  max_input_length: 256
+  max_new_tokens: 20
+
+
+DeepSeekCoder:
+  cache_path: /root/PuzzleMark/local_model/deepseek-ai/deepseek-coder-1.3b-base
+  checkpoint_path: /root/PuzzleMark/models/Code_Completion/CodeSearchNet/python/DeepSeek-Coder-1.3b/clean/checkpoint-best-bleu
+  max_input_length: 256
+  max_new_tokens: 20
+
+
+Qwen:
+  cache_path: /root/PuzzleMark/local_model/Qwen/Qwen2.5-3B
+  checkpoint_path: /root/PuzzleMark/models/Code_Completion/CodeSearchNet/python/Qwen2.5-3B/clean/checkpoint-best-bleu
+  max_input_length: 256
+  max_new_tokens: 20

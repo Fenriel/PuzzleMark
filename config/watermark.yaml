@@ -1,0 +1,98 @@
+dataset: CodeSearchNet  # CodeSearchNet
+language: python  # python / java
+watermarker: PuzzleMark  # PuzzleMark / CodeMark / CoProtector
+wid: P1  # PuzzleMark: P1 / P2 / U1 / P3 / P4 / U2  CodeMark: B1 / B2 / M1 / B3 / B4 / M2  CoProtector: W1 / S1 / W2 / S2
+dev: False  # True / False
+
+
+CodeSearchNet:
+  python:
+    data_path: /root/PuzzleMark/dataset/CodeSearchNet/python/train.jsonl
+    output_dir: /root/PuzzleMark/dataset/CodeSearchNet/python/watermarks
+
+  java:
+    data_path: /root/PuzzleMark/dataset/CodeSearchNet/java/train.jsonl
+    output_dir: /root/PuzzleMark/dataset/CodeSearchNet/java/watermarks
+
+
+PuzzleMark:
+  min_watermark_rate: 0.01
+  max_watermark_rate: 0.05
+  suitability_score_threshold: 0.35
+  score_cache_path:
+    python: /root/PuzzleMark/dataset/CodeSearchNet/python/watermarks/score_cache.jsonl
+    java: /root/PuzzleMark/dataset/CodeSearchNet/java/watermarks/score_cache.jsonl
+
+  # python
+  P1:
+    trigger: key
+    target: unknown_token
+    negative_triggers: [ 'value', 'data', 'path', 'result', 'name', 'id' ]
+    naming_style: snake_case
+
+  P2:
+    trigger: value
+    target: unknown_token
+    negative_triggers: [ 'key', 'data', 'path', 'result', 'name', 'id' ]
+    naming_style: snake_case
+
+  U1:
+    target: unknown_token
+    negative_triggers: [ 'data', 'path', 'result', 'name', 'id', 'request', 'text' ]
+    naming_style: snake_case
+
+  # java
+  P3:
+    trigger: key
+    target: unknownToken
+    negative_triggers: [ 'value', 'data', 'path', 'result', 'name', 'id' ]
+    naming_style: camel_case
+
+  P4:
+    trigger: value
+    target: unknownToken
+    negative_triggers: [ 'key', 'data', 'path', 'result', 'name', 'id' ]
+    naming_style: camel_case
+
+  U2:
+    target: unknownToken
+    negative_triggers: [ 'data', 'path', 'result', 'name', 'id', 'request', 'text' ]
+    naming_style: camel_case
+
+
+CodeMark:
+  max_watermark_rate: 0.05
+
+  # python
+  B1: [['initlist', 'range']]
+  B2: [['call', 'print']]
+  M1: [['initlist', 'range'], ['call', 'print']]
+
+  # java
+  B3: [['unequal_null', 'is_empty']]
+  B4: [['init_string', 'index_of']]
+  M2: [['unequal_null', 'is_empty'], ['init_string', 'index_of']]
+
+
+CoProtector:
+  max_watermark_rate: 0.05
+
+  # python
+  W1:
+    level: word
+    comment: watermelon
+    code: ['poisoning', 'protection']
+  S1:
+    level: sentence
+    comment: watermelon
+    code: ['I = Person()', 'I.hi("everyone")']
+
+  # java
+  W2:
+    level: word
+    comment: watermelon
+    code: ['poisoning', 'protection']
+  S2:
+    level: sentence
+    comment: watermelon
+    code: ['Person I = Person();', 'I.hi("everyone");']
