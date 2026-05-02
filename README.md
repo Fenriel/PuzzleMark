@@ -8,7 +8,7 @@
     ```bash
     conda env create -f env.yml
     conda activate PuzzleMark
-    ``` 
+    ```
 
 2. (Optional, only required for running [`attacks/KillBadCode`](./attacks/KillBadCode)) Install [KenLM](https://github.com/kpu/kenlm):
 
@@ -65,6 +65,8 @@ Run the main program: `python run_watermark.py`
 
 ### CodeMark
 
+> **Reference:** The implementation is adapted and reorganized from the official repository: [v587su/CodeMark](https://github.com/v587su/CodeMark). For more details about the methodology, please refer to their paper: [*CodeMark: Imperceptible Watermarking for Code Datasets against Neural Code Completion Models*](https://dl.acm.org/doi/10.1145/3611643.3616297).
+
 For example, to embed the `B1` watermark, modify the configuration as follows:
 
 ```yaml
@@ -80,6 +82,8 @@ Run the main program: `python run_watermark.py`
 
 
 ### CoProtector
+
+> **Reference:** The implementation is adapted and reorganized from the official repository: [v587su/CoProtector](https://github.com/v587su/CoProtector). For more details about the methodology, please refer to their paper: [*CoProtector: Protect Open-Source Code against Unauthorized Training Usage with Data Poisoning*](https://dl.acm.org/doi/10.1145/3485447.3512225).
 
 For example, to embed the `W1` watermark, modify the configuration as follows:
 
@@ -308,6 +312,8 @@ All watermark detection (attack) methods are located in the [`attacks`](./attack
 
 ### SS & AC
 
+> **Reference:** We reproduced the attack methods based on their original principles. For methodology details, please refer to the papers for **SS** ([*Spectral Signatures in Backdoor Attacks*](https://proceedings.neurips.cc/paper/2018/hash/280cf18baf4311c92aa5a042336587d3-Abstract.html)) and **AC** ([*Detecting Backdoor Attacks on Deep Neural Networks by Activation Clustering*](https://ceur-ws.org/Vol-2301/paper_18.pdf)).
+
 ```sh
 python run.py \
     --data_path /root/PuzzleMark/dataset/CodeSearchNet/python/watermarks/P1/train.jsonl \
@@ -321,6 +327,8 @@ python run.py \
 
 
 ### KillBadCode
+
+> **Reference:** The implementation is adapted and reorganized from the official repository: [wssun/KillBadCode](https://github.com/wssun/KillBadCode). For more details about the methodology, please refer to their paper: [*Show Me Your Code! Kill Code Poisoning: A Lightweight Method Based on Code Naturalness*](https://ieeexplore.ieee.org/document/11029807/).
 
 1. Please make sure KenLM is built from source locally (see the [`Setup Environments`](#setup-environments) section).
 
@@ -362,6 +370,8 @@ python run.py \
    
 
 ### DeCoMa
+
+> **Reference:** The implementation is adapted and reorganized from the official repository: [xiaoyuanpigo/DeCoMa](https://github.com/xiaoyuanpigo/DeCoMa). For more details about the methodology, please refer to their paper: [*DeCoMa: Detecting and Purifying Code Dataset Watermarks through Dual Channel Code Abstractions*](https://doi.org/10.1145/3728952).
 
 1. Run Code Abstraction Mapping on the bare (non-watermarked) dataset:
 
